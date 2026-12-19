@@ -42,18 +42,30 @@ Bewusst ein „üblicher“ Stack pro Ökosystem, keine Mikro-Optimierungen:
 
 ## Build & Image
 
-|               | C#                                                                                     | Go                                          | Bun                                                                                      |
-| ------------- | -------------------------------------------------------------------------------------- | ------------------------------------------- | ---------------------------------------------------------------------------------------- |
-| Build-Image   | `mcr.microsoft.com/dotnet/sdk:11.0-alpine-aot`                                         | `golang:1.27-alpine`                        | `oven/bun:1.5-alpine`                                                                    |
-| Kompilierung  | Native AOT: `PublishAot`, `InvariantGlobalization`, `StripSymbols`, Warnungen = Fehler | `CGO_ENABLED=0 -trimpath -ldflags="-s -w"`  | `bun build --compile --minify --bytecode --target=bun-linux-x64-musl` (+ `tsc --noEmit`) |
-| Runtime-Image | `mcr.microsoft.com/dotnet/runtime-deps:11.0-alpine` (musl, libstdc++, CA)              | `gcr.io/distroless/static-debian12:nonroot` | `alpine:3` + `libstdc++`, `libgcc`                                                       |
-| User          | `$APP_UID` (non-root)                                                                  | `nonroot`                                   | UID 65532 (non-root)                                                                     |
+|               | C#                                                                                     | Go                                          | Bun                                                                                        |
+| ------------- | -------------------------------------------------------------------------------------- | ------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| Build-Image   | `mcr.microsoft.com/dotnet/sdk:11.0-alpine-aot`                                         | `golang:1.27-alpine`                        | `oven/bun:1.5-alpine`                                                                      |
+| Kompilierung  | Native AOT: `PublishAot`, `InvariantGlobalization`, `StripSymbols`, Warnungen = Fehler | `CGO_ENABLED=0 -trimpath -ldflags="-s -w"`  | `bun build --compile --aot --trim --minify --target=bun-linux-x64-musl` (+ `tsc --noEmit`) |
+| Runtime-Image | `mcr.microsoft.com/dotnet/runtime-deps:11.0-alpine` (musl, libstdc++, CA)              | `gcr.io/distroless/static-debian12:nonroot` | `alpine:3` + `libstdc++`, `libgcc`                                                         |
+| User          | `$APP_UID` (non-root)                                                                  | `nonroot`                                   | UID 65532 (non-root)                                                                       |
 
-**Bun „AOT“:** `bun build --compile` erzeugt eine Einzel-Binary, die die komplette
-Bun-Runtime (JavaScriptCore-Engine inkl. JIT) enthält; der App-Code liegt als vorkompilierter
-Bytecode bei (`--bytecode`, schnellerer Start). Das ist also kein Native-AOT im Sinne von .NET
-oder Go – der Code wird zur Laufzeit interpretiert bzw. JIT-kompiliert. Deshalb ist die Binary
-deutlich größer (~150 MB) und der Speicherverbrauch von der JS-Engine/GC geprägt.
+**Bun AOT + Trim (beide experimentell in Bun 1.5):** `--aot` kompiliert den JS/TS-Code zur
+Build-Zeit zu Maschinencode, `--trim` entfernt Bun- und Node-APIs, die der Code nie aufruft.
+Die Binary enthält weiterhin den Kern der Bun-Runtime (JavaScriptCore, GC, HTTP-Server,
+Postgres-Client), daher bleibt sie größer als bei C# und Go.
+
+| Bun-Build                                 | Binary | Image entpackt | RAM idle | RAM Peak | GET /items/{id} | POST (Validierung) |
+| ----------------------------------------- | -----: | -------------: | -------: | -------: | --------------: | -----------------: |
+| `--compile --minify --bytecode` (vorher)  | 151 MB |        157 MiB | 10,6 MiB | 33,7 MiB |    20 087 req/s |       36 335 req/s |
+| `--compile --aot --trim --minify` (jetzt) |  68 MB |         77 MiB |  5,6 MiB | 27,6 MiB |    16 197 req/s |       28 876 req/s |
+
+Kompromiss: AOT + Trim halbiert Image und Idle-RAM, kostet aber ~20 % Durchsatz – der JIT
+optimiert anhand des Laufzeitprofils besser als der AOT-Compiler zur Build-Zeit.
+
+Was `--trim` nicht entfernen kann, zeigt `bun build … --explain=trim`. Hier blockieren u. a.
+pinos Transport-/Worker-Code (dynamisches `require`) und zods JIT-Pfad (`new Function`).
+Testweise ohne pino bzw. mit `--disallow-code-generation-from-strings` sinkt die Binary aber
+nur um ~0,6 MB. Der Rest ist der nicht trimmbare Runtime-Kern, daher bleiben die Bibliotheken drin.
 
 **.NET 12:** Zum Zeitpunkt der Erstellung gibt es noch keine .NET-12-Images auf MCR.
 Umstellen, sobald verfügbar: in [`benchmark.json`](benchmark.json) `DOTNET_VERSION` auf `12.0`

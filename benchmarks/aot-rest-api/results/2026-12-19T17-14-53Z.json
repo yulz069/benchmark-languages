@@ -1,0 +1,1069 @@
+{
+  "benchmark": "aot-rest-api",
+  "title": "Native AOT: C# (.NET 11) vs. Go vs. Bun – REST-API + Postgres",
+  "timestamp": "2026-12-19T17:14:53Z",
+  "environment": {
+    "cpuModel": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+    "cpuCores": 4,
+    "memTotalBytes": 16868478976,
+    "kernel": "6.18.44-fc-v3140",
+    "docker": "29.9.3",
+    "appLimits": {
+      "cpus": 2,
+      "memory": "512m"
+    },
+    "runs": 3
+  },
+  "variants": [
+    {
+      "name": "csharp",
+      "label": "C# .NET 11 AOT",
+      "image": "bench/aot-rest-api-csharp:latest",
+      "imageSizeBytes": 41111552,
+      "imageGzipBytes": 18200617,
+      "buildSec": 63.60523895,
+      "runs": [
+        {
+          "startupMs": 504,
+          "memIdleBytes": 19324928,
+          "memPeakBytes": 65171456,
+          "memAfterLoadBytes": 33292288,
+          "scenarios": [
+            {
+              "name": "GET /items/{id} (zufällig)",
+              "requests": 232205,
+              "rps": 11610.978966465702,
+              "latencyMs": {
+                "p50": 5.157517,
+                "p90": 8.012794,
+                "p99": 12.066690999999999,
+                "max": 22.067281
+              },
+              "successRate": 1,
+              "expectedRate": 1,
+              "statusCodes": {
+                "200": 232205
+              },
+              "memPeakBytes": 44670976,
+              "memAvgBytes": 44387227.60784314,
+              "cpuCoresAvg": 1.316378911571351
+            },
+            {
+              "name": "GET /items?limit=50 (Liste)",
+              "requests": 165544,
+              "rps": 8277.930844301383,
+              "latencyMs": {
+                "p50": 7.313746,
+                "p90": 10.922587,
+                "p99": 15.794944000000001,
+                "max": 26.674283
+              },
+              "successRate": 1,
+              "expectedRate": 1,
+              "statusCodes": {
+                "200": 165544
+              },
+              "memPeakBytes": 65171456,
+              "memAvgBytes": 40305402.98039216,
+              "cpuCoresAvg": 1.4691053344865077
+            },
+            {
+              "name": "POST /items (Validierungsfehler → 400)",
+              "requests": 1114983,
+              "rps": 55729.22219192853,
+              "latencyMs": {
+                "p50": 0.947684,
+                "p90": 1.8363310000000002,
+                "p99": 4.797161,
+                "max": 18.821047
+              },
+              "successRate": 1,
+              "expectedRate": 1,
+              "statusCodes": {
+                "400": 1114983
+              },
+              "memPeakBytes": 37761024,
+              "memAvgBytes": 26970663.384615384,
+              "cpuCoresAvg": 1.8861908935665148
+            },
+            {
+              "name": "GET /health (DB-Ping)",
+              "requests": 219140,
+              "rps": 21909.494080458277,
+              "latencyMs": {
+                "p50": 2.713826,
+                "p90": 4.4355150000000005,
+                "p99": 6.9649719999999995,
+                "max": 13.067561999999999
+              },
+              "successRate": 1,
+              "expectedRate": 1,
+              "statusCodes": {
+                "200": 219140
+              },
+              "memPeakBytes": 37883904,
+              "memAvgBytes": 29108726.339622643,
+              "cpuCoresAvg": 1.5167958881743138
+            }
+          ],
+          "oomKilled": false
+        },
+        {
+          "startupMs": 239,
+          "memIdleBytes": 19120128,
+          "memPeakBytes": 65167360,
+          "memAfterLoadBytes": 27779072,
+          "scenarios": [
+            {
+              "name": "GET /items/{id} (zufällig)",
+              "requests": 229236,
+              "rps": 11462.831756083162,
+              "latencyMs": {
+                "p50": 5.0905309999999995,
+                "p90": 8.32005,
+                "p99": 13.254541,
+                "max": 26.612153
+              },
+              "successRate": 1,
+              "expectedRate": 1,
+              "statusCodes": {
+                "200": 229236
+              },
+              "memPeakBytes": 48467968,
+              "memAvgBytes": 45368131.106796116,
+              "cpuCoresAvg": 1.3725651786011455
+            },
+            {
+              "name": "GET /items?limit=50 (Liste)",
+              "requests": 159199,
+              "rps": 7960.736717789401,
+              "latencyMs": {
+                "p50": 7.636467,
+                "p90": 11.327487000000001,
+                "p99": 15.833041999999999,
+                "max": 24.651204
+              },
+              "successRate": 1,
+              "expectedRate": 1,
+              "statusCodes": {
+                "200": 159199
+              },
+              "memPeakBytes": 65167360,
+              "memAvgBytes": 40318574.431372546,
+              "cpuCoresAvg": 1.5069425925651294
+            },
+            {
+              "name": "POST /items (Validierungsfehler → 400)",
+              "requests": 988559,
+              "rps": 49422.36887072642,
+              "latencyMs": {
+                "p50": 1.074681,
+                "p90": 2.142385,
+                "p99": 5.011112,
+                "max": 24.319886999999998
+              },
+              "successRate": 1,
+              "expectedRate": 1,
+              "statusCodes": {
+                "400": 988559
+              },
+              "memPeakBytes": 40677376,
+              "memAvgBytes": 26612972.307692308,
+              "cpuCoresAvg": 1.8868879113293344
+            },
+            {
+              "name": "GET /health (DB-Ping)",
+              "requests": 177765,
+              "rps": 17771.891043821222,
+              "latencyMs": {
+                "p50": 3.301066,
+                "p90": 5.620707,
+                "p99": 9.03178,
+                "max": 22.807475
+              },
+              "successRate": 1,
+              "expectedRate": 1,
+              "statusCodes": {
+                "200": 177765
+              },
+              "memPeakBytes": 37888000,
+              "memAvgBytes": 29654803.692307692,
+              "cpuCoresAvg": 1.5537029459935428
+            }
+          ],
+          "oomKilled": false
+        },
+        {
+          "startupMs": 205,
+          "memIdleBytes": 19312640,
+          "memPeakBytes": 65581056,
+          "memAfterLoadBytes": 28147712,
+          "scenarios": [
+            {
+              "name": "GET /items/{id} (zufällig)",
+              "requests": 243487,
+              "rps": 12174.740471056977,
+              "latencyMs": {
+                "p50": 4.928942,
+                "p90": 7.499513,
+                "p99": 11.178008,
+                "max": 20.350882000000002
+              },
+              "successRate": 1,
+              "expectedRate": 1,
+              "statusCodes": {
+                "200": 243487
+              },
+              "memPeakBytes": 44269568,
+              "memAvgBytes": 43992551.14563107,
+              "cpuCoresAvg": 1.376253123604856
+            },
+            {
+              "name": "GET /items?limit=50 (Liste)",
+              "requests": 148475,
+              "rps": 7425.067458791593,
+              "latencyMs": {
+                "p50": 8.236640999999999,
+                "p90": 11.982092,
+                "p99": 16.869659,
+                "max": 28.696235
+              },
+              "successRate": 1,
+              "expectedRate": 1,
+              "statusCodes": {
+                "200": 148475
+              },
+              "memPeakBytes": 65581056,
+              "memAvgBytes": 40085006.91262136,
+              "cpuCoresAvg": 1.4905682706285155
+            },
+            {
+              "name": "POST /items (Validierungsfehler → 400)",
+              "requests": 906837,
+              "rps": 45331.59336032348,
+              "latencyMs": {
+                "p50": 1.140289,
+                "p90": 2.387444,
+                "p99": 5.7878419999999995,
+                "max": 26.582665
+              },
+              "successRate": 1,
+              "expectedRate": 1,
+              "statusCodes": {
+                "400": 906837
+              },
+              "memPeakBytes": 37122048,
+              "memAvgBytes": 26194983.384615384,
+              "cpuCoresAvg": 1.8908608210618096
+            },
+            {
+              "name": "GET /health (DB-Ping)",
+              "requests": 175810,
+              "rps": 17577.307944700282,
+              "latencyMs": {
+                "p50": 3.271728,
+                "p90": 5.750468,
+                "p99": 9.352687,
+                "max": 18.29459
+              },
+              "successRate": 1,
+              "expectedRate": 1,
+              "statusCodes": {
+                "200": 175810
+              },
+              "memPeakBytes": 36130816,
+              "memAvgBytes": 28422537.846153848,
+              "cpuCoresAvg": 1.54796227929955
+            }
+          ],
+          "oomKilled": false
+        }
+      ],
+      "summary": {
+        "startupMs": 239,
+        "memIdleBytes": 19312640,
+        "memPeakBytes": 65171456,
+        "memAfterLoadBytes": 28147712,
+        "scenarios": [
+          {
+            "name": "GET /items/{id} (zufällig)",
+            "requests": 232205,
+            "rps": 11610.978966465702,
+            "latencyMs": {
+              "p50": 5.0905309999999995,
+              "p90": 8.012794,
+              "p99": 12.066690999999999,
+              "max": 22.067281
+            },
+            "successRate": 1,
+            "expectedRate": 1,
+            "statusCodes": {
+              "200": 232205
+            },
+            "memPeakBytes": 44670976,
+            "memAvgBytes": 44387227.60784314,
+            "cpuCoresAvg": 1.3725651786011455
+          },
+          {
+            "name": "GET /items?limit=50 (Liste)",
+            "requests": 159199,
+            "rps": 7960.736717789401,
+            "latencyMs": {
+              "p50": 7.636467,
+              "p90": 11.327487000000001,
+              "p99": 15.833041999999999,
+              "max": 26.674283
+            },
+            "successRate": 1,
+            "expectedRate": 1,
+            "statusCodes": {
+              "200": 159199
+            },
+            "memPeakBytes": 65171456,
+            "memAvgBytes": 40305402.98039216,
+            "cpuCoresAvg": 1.4905682706285155
+          },
+          {
+            "name": "POST /items (Validierungsfehler → 400)",
+            "requests": 988559,
+            "rps": 49422.36887072642,
+            "latencyMs": {
+              "p50": 1.074681,
+              "p90": 2.142385,
+              "p99": 5.011112,
+              "max": 24.319886999999998
+            },
+            "successRate": 1,
+            "expectedRate": 1,
+            "statusCodes": {
+              "400": 988559
+            },
+            "memPeakBytes": 37761024,
+            "memAvgBytes": 26612972.307692308,
+            "cpuCoresAvg": 1.8868879113293344
+          },
+          {
+            "name": "GET /health (DB-Ping)",
+            "requests": 177765,
+            "rps": 17771.891043821222,
+            "latencyMs": {
+              "p50": 3.271728,
+              "p90": 5.620707,
+              "p99": 9.03178,
+              "max": 18.29459
+            },
+            "successRate": 1,
+            "expectedRate": 1,
+            "statusCodes": {
+              "200": 177765
+            },
+            "memPeakBytes": 37883904,
+            "memAvgBytes": 29108726.339622643,
+            "cpuCoresAvg": 1.54796227929955
+          }
+        ],
+        "oomKilled": false
+      }
+    },
+    {
+      "name": "go",
+      "label": "Go 1.27",
+      "image": "bench/aot-rest-api-go:latest",
+      "imageSizeBytes": 22650880,
+      "imageGzipBytes": 7012201,
+      "buildSec": 23.298115238999998,
+      "runs": [
+        {
+          "startupMs": 112,
+          "memIdleBytes": 3579904,
+          "memPeakBytes": 22126592,
+          "memAfterLoadBytes": 18567168,
+          "scenarios": [
+            {
+              "name": "GET /items/{id} (zufällig)",
+              "requests": 469322,
+              "rps": 23463.8684687539,
+              "latencyMs": {
+                "p50": 2.3688849999999997,
+                "p90": 4.69998,
+                "p99": 7.958837,
+                "max": 14.239824
+              },
+              "successRate": 1,
+              "expectedRate": 1,
+              "statusCodes": {
+                "200": 469322
+              },
+              "memPeakBytes": 18821120,
+              "memAvgBytes": 18367458.174757283,
+              "cpuCoresAvg": 1.319949587673781
+            },
+            {
+              "name": "GET /items?limit=50 (Liste)",
+              "requests": 167290,
+              "rps": 8364.845537448089,
+              "latencyMs": {
+                "p50": 7.13862,
+                "p90": 12.224737,
+                "p99": 18.034721,
+                "max": 36.761443
+              },
+              "successRate": 1,
+              "expectedRate": 1,
+              "statusCodes": {
+                "200": 167290
+              },
+              "memPeakBytes": 22126592,
+              "memAvgBytes": 20860124.8627451,
+              "cpuCoresAvg": 1.4887465024221453
+            },
+            {
+              "name": "POST /items (Validierungsfehler → 400)",
+              "requests": 972920,
+              "rps": 48642.178017613485,
+              "latencyMs": {
+                "p50": 0.89217,
+                "p90": 2.98775,
+                "p99": 6.835912,
+                "max": 21.279395
+              },
+              "successRate": 1,
+              "expectedRate": 1,
+              "statusCodes": {
+                "400": 972920
+              },
+              "memPeakBytes": 21184512,
+              "memAvgBytes": 15327271.384615384,
+              "cpuCoresAvg": 1.7979372715254236
+            },
+            {
+              "name": "GET /health (DB-Ping)",
+              "requests": 322505,
+              "rps": 32238.470365823694,
+              "latencyMs": {
+                "p50": 1.706677,
+                "p90": 3.632345,
+                "p99": 6.672408,
+                "max": 18.847872000000002
+              },
+              "successRate": 1,
+              "expectedRate": 1,
+              "statusCodes": {
+                "200": 322505
+              },
+              "memPeakBytes": 19648512,
+              "memAvgBytes": 19246717.58490566,
+              "cpuCoresAvg": 1.5048218714011516
+            }
+          ],
+          "oomKilled": false
+        },
+        {
+          "startupMs": 200,
+          "memIdleBytes": 3612672,
+          "memPeakBytes": 21577728,
+          "memAfterLoadBytes": 18436096,
+          "scenarios": [
+            {
+              "name": "GET /items/{id} (zufällig)",
+              "requests": 417402,
+              "rps": 20869.345302890728,
+              "latencyMs": {
+                "p50": 2.69861,
+                "p90": 5.186604,
+                "p99": 8.659593000000001,
+                "max": 17.729102
+              },
+              "successRate": 1,
+              "expectedRate": 1,
+              "statusCodes": {
+                "200": 417402
+              },
+              "memPeakBytes": 18526208,
+              "memAvgBytes": 18018940.27184466,
+              "cpuCoresAvg": 1.3117873076057165
+            },
+            {
+              "name": "GET /items?limit=50 (Liste)",
+              "requests": 149562,
+              "rps": 7479.073587117821,
+              "latencyMs": {
+                "p50": 8.02593,
+                "p90": 13.668965,
+                "p99": 19.550198,
+                "max": 31.504665000000003
+              },
+              "successRate": 1,
+              "expectedRate": 1,
+              "statusCodes": {
+                "200": 149562
+              },
+              "memPeakBytes": 21577728,
+              "memAvgBytes": 20687048.784313727,
+              "cpuCoresAvg": 1.5034319341207867
+            },
+            {
+              "name": "POST /items (Validierungsfehler → 400)",
+              "requests": 904686,
+              "rps": 45230.78896310302,
+              "latencyMs": {
+                "p50": 0.979346,
+                "p90": 3.132035,
+                "p99": 7.1739630000000005,
+                "max": 22.649725
+              },
+              "successRate": 1,
+              "expectedRate": 1,
+              "statusCodes": {
+                "400": 904686
+              },
+              "memPeakBytes": 19918848,
+              "memAvgBytes": 16477014.990291262,
+              "cpuCoresAvg": 1.8286612535590236
+            },
+            {
+              "name": "GET /health (DB-Ping)",
+              "requests": 316495,
+              "rps": 31622.565490006575,
+              "latencyMs": {
+                "p50": 1.750699,
+                "p90": 3.6686140000000003,
+                "p99": 6.666182,
+                "max": 13.569839
+              },
+              "successRate": 1,
+              "expectedRate": 1,
+              "statusCodes": {
+                "200": 316495
+              },
+              "memPeakBytes": 19537920,
+              "memAvgBytes": 19007140.226415094,
+              "cpuCoresAvg": 1.505696541830756
+            }
+          ],
+          "oomKilled": false
+        },
+        {
+          "startupMs": 125,
+          "memIdleBytes": 3575808,
+          "memPeakBytes": 21909504,
+          "memAfterLoadBytes": 18722816,
+          "scenarios": [
+            {
+              "name": "GET /items/{id} (zufällig)",
+              "requests": 415875,
+              "rps": 20793.5609011752,
+              "latencyMs": {
+                "p50": 2.682711,
+                "p90": 5.279616,
+                "p99": 8.874864,
+                "max": 16.079638
+              },
+              "successRate": 1,
+              "expectedRate": 1,
+              "statusCodes": {
+                "200": 415875
+              },
+              "memPeakBytes": 18993152,
+              "memAvgBytes": 18084482.50980392,
+              "cpuCoresAvg": 1.3237788651479963
+            },
+            {
+              "name": "GET /items?limit=50 (Liste)",
+              "requests": 152518,
+              "rps": 7626.996354280296,
+              "latencyMs": {
+                "p50": 7.867163,
+                "p90": 13.401032,
+                "p99": 18.909626,
+                "max": 52.620722
+              },
+              "successRate": 1,
+              "expectedRate": 1,
+              "statusCodes": {
+                "200": 152518
+              },
+              "memPeakBytes": 21909504,
+              "memAvgBytes": 20778124.54901961,
+              "cpuCoresAvg": 1.4610922609125512
+            },
+            {
+              "name": "POST /items (Validierungsfehler → 400)",
+              "requests": 895485,
+              "rps": 44768.87909882651,
+              "latencyMs": {
+                "p50": 0.965919,
+                "p90": 3.2399210000000003,
+                "p99": 7.471221,
+                "max": 21.574212999999997
+              },
+              "successRate": 1,
+              "expectedRate": 1,
+              "statusCodes": {
+                "400": 895485
+              },
+              "memPeakBytes": 20787200,
+              "memAvgBytes": 16197080.615384616,
+              "cpuCoresAvg": 1.7873732625024228
+            },
+            {
+              "name": "GET /health (DB-Ping)",
+              "requests": 299263,
+              "rps": 29909.79857098044,
+              "latencyMs": {
+                "p50": 1.828787,
+                "p90": 3.977955,
+                "p99": 7.443276,
+                "max": 17.103839999999998
+              },
+              "successRate": 1,
+              "expectedRate": 1,
+              "statusCodes": {
+                "200": 299263
+              },
+              "memPeakBytes": 19415040,
+              "memAvgBytes": 19196870.03773585,
+              "cpuCoresAvg": 1.488787473310292
+            }
+          ],
+          "oomKilled": false
+        }
+      ],
+      "summary": {
+        "startupMs": 125,
+        "memIdleBytes": 3579904,
+        "memPeakBytes": 21909504,
+        "memAfterLoadBytes": 18567168,
+        "scenarios": [
+          {
+            "name": "GET /items/{id} (zufällig)",
+            "requests": 417402,
+            "rps": 20869.345302890728,
+            "latencyMs": {
+              "p50": 2.682711,
+              "p90": 5.186604,
+              "p99": 8.659593000000001,
+              "max": 16.079638
+            },
+            "successRate": 1,
+            "expectedRate": 1,
+            "statusCodes": {
+              "200": 417402
+            },
+            "memPeakBytes": 18821120,
+            "memAvgBytes": 18084482.50980392,
+            "cpuCoresAvg": 1.319949587673781
+          },
+          {
+            "name": "GET /items?limit=50 (Liste)",
+            "requests": 152518,
+            "rps": 7626.996354280296,
+            "latencyMs": {
+              "p50": 7.867163,
+              "p90": 13.401032,
+              "p99": 18.909626,
+              "max": 36.761443
+            },
+            "successRate": 1,
+            "expectedRate": 1,
+            "statusCodes": {
+              "200": 152518
+            },
+            "memPeakBytes": 21909504,
+            "memAvgBytes": 20778124.54901961,
+            "cpuCoresAvg": 1.4887465024221453
+          },
+          {
+            "name": "POST /items (Validierungsfehler → 400)",
+            "requests": 904686,
+            "rps": 45230.78896310302,
+            "latencyMs": {
+              "p50": 0.965919,
+              "p90": 3.132035,
+              "p99": 7.1739630000000005,
+              "max": 21.574212999999997
+            },
+            "successRate": 1,
+            "expectedRate": 1,
+            "statusCodes": {
+              "400": 904686
+            },
+            "memPeakBytes": 20787200,
+            "memAvgBytes": 16197080.615384616,
+            "cpuCoresAvg": 1.7979372715254236
+          },
+          {
+            "name": "GET /health (DB-Ping)",
+            "requests": 316495,
+            "rps": 31622.565490006575,
+            "latencyMs": {
+              "p50": 1.750699,
+              "p90": 3.6686140000000003,
+              "p99": 6.672408,
+              "max": 17.103839999999998
+            },
+            "successRate": 1,
+            "expectedRate": 1,
+            "statusCodes": {
+              "200": 316495
+            },
+            "memPeakBytes": 19537920,
+            "memAvgBytes": 19196870.03773585,
+            "cpuCoresAvg": 1.5048218714011516
+          }
+        ],
+        "oomKilled": false
+      }
+    },
+    {
+      "name": "bun",
+      "label": "Bun 1.5 (AOT + trim)",
+      "image": "bench/aot-rest-api-bun:latest",
+      "imageSizeBytes": 81096704,
+      "imageGzipBytes": 35363602,
+      "buildSec": 7.343977457000001,
+      "runs": [
+        {
+          "startupMs": 153,
+          "memIdleBytes": 5834752,
+          "memPeakBytes": 28925952,
+          "memAfterLoadBytes": 8572928,
+          "scenarios": [
+            {
+              "name": "GET /items/{id} (zufällig)",
+              "requests": 323963,
+              "rps": 16197.246487712242,
+              "latencyMs": {
+                "p50": 3.2606319999999998,
+                "p90": 6.066129,
+                "p99": 12.617649,
+                "max": 19.419178
+              },
+              "successRate": 1,
+              "expectedRate": 1,
+              "statusCodes": {
+                "200": 323963
+              },
+              "memPeakBytes": 18235392,
+              "memAvgBytes": 17000348.582524274,
+              "cpuCoresAvg": 0.9490110541797181
+            },
+            {
+              "name": "GET /items?limit=50 (Liste)",
+              "requests": 157779,
+              "rps": 7890.77916610405,
+              "latencyMs": {
+                "p50": 7.6432649999999995,
+                "p90": 11.847606,
+                "p99": 17.129431,
+                "max": 25.797429
+              },
+              "successRate": 1,
+              "expectedRate": 1,
+              "statusCodes": {
+                "200": 157779
+              },
+              "memPeakBytes": 28925952,
+              "memAvgBytes": 27747990.588235293,
+              "cpuCoresAvg": 0.9693760782900582
+            },
+            {
+              "name": "POST /items (Validierungsfehler → 400)",
+              "requests": 622466,
+              "rps": 31117.21375802405,
+              "latencyMs": {
+                "p50": 1.982498,
+                "p90": 2.675448,
+                "p99": 4.258268,
+                "max": 13.678772
+              },
+              "successRate": 1,
+              "expectedRate": 1,
+              "statusCodes": {
+                "400": 622466
+              },
+              "memPeakBytes": 20779008,
+              "memAvgBytes": 16890432.62135922,
+              "cpuCoresAvg": 0.9778479213862646
+            },
+            {
+              "name": "GET /health (DB-Ping)",
+              "requests": 227856,
+              "rps": 22784.70089372705,
+              "latencyMs": {
+                "p50": 2.740612,
+                "p90": 3.429265,
+                "p99": 4.378578999999999,
+                "max": 7.514208
+              },
+              "successRate": 1,
+              "expectedRate": 1,
+              "statusCodes": {
+                "200": 227856
+              },
+              "memPeakBytes": 18276352,
+              "memAvgBytes": 17370269.53846154,
+              "cpuCoresAvg": 0.9644201098384729
+            }
+          ],
+          "oomKilled": false
+        },
+        {
+          "startupMs": 159,
+          "memIdleBytes": 6096896,
+          "memPeakBytes": 29106176,
+          "memAfterLoadBytes": 6866944,
+          "scenarios": [
+            {
+              "name": "GET /items/{id} (zufällig)",
+              "requests": 322499,
+              "rps": 16123.636181601505,
+              "latencyMs": {
+                "p50": 3.84414,
+                "p90": 5.55714,
+                "p99": 8.991363,
+                "max": 15.702279999999998
+              },
+              "successRate": 1,
+              "expectedRate": 1,
+              "statusCodes": {
+                "200": 322499
+              },
+              "memPeakBytes": 18137088,
+              "memAvgBytes": 17123944.388349514,
+              "cpuCoresAvg": 0.9550130376407244
+            },
+            {
+              "name": "GET /items?limit=50 (Liste)",
+              "requests": 115784,
+              "rps": 5791.608255297656,
+              "latencyMs": {
+                "p50": 10.571969000000001,
+                "p90": 15.642007,
+                "p99": 21.568766999999998,
+                "max": 33.726727
+              },
+              "successRate": 1,
+              "expectedRate": 1,
+              "statusCodes": {
+                "200": 115784
+              },
+              "memPeakBytes": 29106176,
+              "memAvgBytes": 27822923.29411765,
+              "cpuCoresAvg": 0.9165413546186921
+            },
+            {
+              "name": "POST /items (Validierungsfehler → 400)",
+              "requests": 577613,
+              "rps": 28875.600037496308,
+              "latencyMs": {
+                "p50": 2.077451,
+                "p90": 3.02118,
+                "p99": 4.444295,
+                "max": 9.662538
+              },
+              "successRate": 1,
+              "expectedRate": 1,
+              "statusCodes": {
+                "400": 577613
+              },
+              "memPeakBytes": 24125440,
+              "memAvgBytes": 19616181.436893202,
+              "cpuCoresAvg": 0.9720541208162068
+            },
+            {
+              "name": "GET /health (DB-Ping)",
+              "requests": 192113,
+              "rps": 19209.11897536598,
+              "latencyMs": {
+                "p50": 3.260381,
+                "p90": 4.243099,
+                "p99": 5.939685,
+                "max": 11.810521
+              },
+              "successRate": 1,
+              "expectedRate": 1,
+              "statusCodes": {
+                "200": 192113
+              },
+              "memPeakBytes": 17420288,
+              "memAvgBytes": 16567006.188679244,
+              "cpuCoresAvg": 0.9437074460445468
+            }
+          ],
+          "oomKilled": false
+        },
+        {
+          "startupMs": 154,
+          "memIdleBytes": 5867520,
+          "memPeakBytes": 28876800,
+          "memAfterLoadBytes": 7188480,
+          "scenarios": [
+            {
+              "name": "GET /items/{id} (zufällig)",
+              "requests": 378446,
+              "rps": 18919.66768512581,
+              "latencyMs": {
+                "p50": 3.11784,
+                "p90": 4.933117,
+                "p99": 7.475194,
+                "max": 13.767649
+              },
+              "successRate": 1,
+              "expectedRate": 1,
+              "statusCodes": {
+                "200": 378446
+              },
+              "memPeakBytes": 18071552,
+              "memAvgBytes": 17340515.417475726,
+              "cpuCoresAvg": 0.9597944216861575
+            },
+            {
+              "name": "GET /items?limit=50 (Liste)",
+              "requests": 107161,
+              "rps": 5360.201900425683,
+              "latencyMs": {
+                "p50": 11.101378,
+                "p90": 18.154826999999997,
+                "p99": 26.040185,
+                "max": 39.764906
+              },
+              "successRate": 1,
+              "expectedRate": 1,
+              "statusCodes": {
+                "200": 107161
+              },
+              "memPeakBytes": 28876800,
+              "memAvgBytes": 27979173.647058822,
+              "cpuCoresAvg": 0.9330600136397332
+            },
+            {
+              "name": "POST /items (Validierungsfehler → 400)",
+              "requests": 499133,
+              "rps": 24953.043519641928,
+              "latencyMs": {
+                "p50": 2.248892,
+                "p90": 3.572194,
+                "p99": 8.38569,
+                "max": 15.488727
+              },
+              "successRate": 1,
+              "expectedRate": 1,
+              "statusCodes": {
+                "400": 499133
+              },
+              "memPeakBytes": 24563712,
+              "memAvgBytes": 19094199.922330096,
+              "cpuCoresAvg": 0.9735366331523069
+            },
+            {
+              "name": "GET /health (DB-Ping)",
+              "requests": 194739,
+              "rps": 19473.45533749848,
+              "latencyMs": {
+                "p50": 3.137718,
+                "p90": 4.141541,
+                "p99": 5.744584,
+                "max": 15.099127000000001
+              },
+              "successRate": 1,
+              "expectedRate": 1,
+              "statusCodes": {
+                "200": 194739
+              },
+              "memPeakBytes": 17469440,
+              "memAvgBytes": 16648034.461538462,
+              "cpuCoresAvg": 0.9543376557023985
+            }
+          ],
+          "oomKilled": false
+        }
+      ],
+      "summary": {
+        "startupMs": 154,
+        "memIdleBytes": 5867520,
+        "memPeakBytes": 28925952,
+        "memAfterLoadBytes": 7188480,
+        "scenarios": [
+          {
+            "name": "GET /items/{id} (zufällig)",
+            "requests": 323963,
+            "rps": 16197.246487712242,
+            "latencyMs": {
+              "p50": 3.2606319999999998,
+              "p90": 5.55714,
+              "p99": 8.991363,
+              "max": 15.702279999999998
+            },
+            "successRate": 1,
+            "expectedRate": 1,
+            "statusCodes": {
+              "200": 323963
+            },
+            "memPeakBytes": 18137088,
+            "memAvgBytes": 17123944.388349514,
+            "cpuCoresAvg": 0.9550130376407244
+          },
+          {
+            "name": "GET /items?limit=50 (Liste)",
+            "requests": 115784,
+            "rps": 5791.608255297656,
+            "latencyMs": {
+              "p50": 10.571969000000001,
+              "p90": 15.642007,
+              "p99": 21.568766999999998,
+              "max": 33.726727
+            },
+            "successRate": 1,
+            "expectedRate": 1,
+            "statusCodes": {
+              "200": 115784
+            },
+            "memPeakBytes": 28925952,
+            "memAvgBytes": 27822923.29411765,
+            "cpuCoresAvg": 0.9330600136397332
+          },
+          {
+            "name": "POST /items (Validierungsfehler → 400)",
+            "requests": 577613,
+            "rps": 28875.600037496308,
+            "latencyMs": {
+              "p50": 2.077451,
+              "p90": 3.02118,
+              "p99": 4.444295,
+              "max": 13.678772
+            },
+            "successRate": 1,
+            "expectedRate": 1,
+            "statusCodes": {
+              "400": 577613
+            },
+            "memPeakBytes": 24125440,
+            "memAvgBytes": 19094199.922330096,
+            "cpuCoresAvg": 0.9735366331523069
+          },
+          {
+            "name": "GET /health (DB-Ping)",
+            "requests": 194739,
+            "rps": 19473.45533749848,
+            "latencyMs": {
+              "p50": 3.137718,
+              "p90": 4.141541,
+              "p99": 5.744584,
+              "max": 11.810521
+            },
+            "successRate": 1,
+            "expectedRate": 1,
+            "statusCodes": {
+              "200": 194739
+            },
+            "memPeakBytes": 17469440,
+            "memAvgBytes": 16648034.461538462,
+            "cpuCoresAvg": 0.9543376557023985
+          }
+        ],
+        "oomKilled": false
+      }
+    }
+  ]
+}

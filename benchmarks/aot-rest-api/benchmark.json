@@ -82,7 +82,7 @@
     },
     {
       "name": "bun",
-      "label": "Bun 1.5 (compile)",
+      "label": "Bun 1.5 (AOT + trim)",
       "context": "apps/bun",
       "image": "bench/aot-rest-api-bun:latest",
       "buildArgs": {

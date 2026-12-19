@@ -10,8 +10,10 @@ ENV NODE_EXTRA_CA_CERTS=/etc/ssl/certs/ca-certificates.crt
 COPY package.json bun.lock ./
 RUN bun install --frozen-lockfile
 COPY . .
+# --aot: JS/TS zur Build-Zeit zu Maschinencode (experimentell)
+# --trim: ungenutzte Bun-/Node-APIs aus der Binary entfernen (experimentell)
 RUN bunx tsc --noEmit \
-    && bun build --compile --minify --bytecode --target=bun-linux-x64-musl src/index.ts --outfile /out/app
+    && bun build --compile --aot --trim --minify --target=bun-linux-x64-musl src/index.ts --outfile /out/app
 
 # Alpine + libstdc++/libgcc: Laufzeitabhängigkeiten der musl-Bun-Binary (analog zu .NET runtime-deps).
 FROM alpine:3

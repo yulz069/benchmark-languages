@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "start": "bun src/index.ts",
-    "build": "bun build --compile --minify --bytecode src/index.ts --outfile app",
+    "build": "bun build --compile --aot --trim --minify src/index.ts --outfile app",
     "check": "tsc --noEmit"
   },
   "dependencies": {
