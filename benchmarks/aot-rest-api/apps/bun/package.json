@@ -1,0 +1,20 @@
+{
+  "name": "aot-rest-api-bun",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "bun src/index.ts",
+    "build": "bun build --compile --aot --trim --minify src/index.ts --outfile app",
+    "check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "hono": "^5.0.3",
+    "pino": "^10.4.0",
+    "prom-client": "^15.1.3",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.5.0",
+    "typescript": "^7.1.2"
+  }
+}
