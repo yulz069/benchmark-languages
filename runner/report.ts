@@ -215,7 +215,7 @@ export function renderMarkdown(res: BenchmarkResult): string {
   return [
     `# ${res.title}`,
     "",
-    `Ergebnis vom ${res.timestamp} – Median über ${e.runs} Lauf/Läufe. **Fett** = bester Wert, (×n) = Faktor zum besten.`,
+    `Ergebnis vom ${res.timestamp} – Median über ${e.runs} ${e.runs === 1 ? "Lauf" : "Läufe"}. **Fett** = bester Wert, (×n) = Faktor zum besten.`,
     "",
     "## Umgebung",
     "",
