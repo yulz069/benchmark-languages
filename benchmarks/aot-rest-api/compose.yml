@@ -1,6 +1,6 @@
 # Infrastruktur + Varianten. Der Runner startet je Variante: postgres + genau einen App-Service
 # (frische DB pro Variante). Manuell: docker compose up -d postgres go
-name: bench-aot-csharp-vs-go
+name: bench-aot-rest-api
 
 x-app: &app
   init: false
@@ -31,14 +31,22 @@ services:
 
   csharp:
     <<: *app
-    image: bench/aot-csharp-vs-go-csharp:latest
+    image: bench/aot-rest-api-csharp:latest
     environment:
       ASPNETCORE_HTTP_PORTS: "8080"
       ConnectionStrings__Default: "Host=postgres;Database=bench;Username=bench;Password=bench;Maximum Pool Size=32"
 
   go:
     <<: *app
-    image: bench/aot-csharp-vs-go-go:latest
+    image: bench/aot-rest-api-go:latest
+    environment:
+      PORT: "8080"
+      DATABASE_URL: "postgres://bench:bench@postgres:5432/bench?sslmode=disable"
+      DB_MAX_CONNS: "32"
+
+  bun:
+    <<: *app
+    image: bench/aot-rest-api-bun:latest
     environment:
       PORT: "8080"
       DATABASE_URL: "postgres://bench:bench@postgres:5432/bench?sslmode=disable"

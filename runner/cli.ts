@@ -9,7 +9,13 @@
 import { mkdir } from "node:fs/promises";
 import { join } from "node:path";
 import { parseArgs } from "node:util";
-import { Compose, buildImage, compressedImageSize, dockerVersion, inspectImage } from "./docker";
+import {
+  Compose,
+  buildImage,
+  compressedImageSize,
+  dockerVersion,
+  imageUncompressedSize,
+} from "./docker";
 import { listBenchmarks, loadBenchmark } from "./manifest";
 import { type RunResult, runVariant } from "./measure";
 import {
@@ -99,13 +105,12 @@ for (let r = 1; r <= runs; r++) {
 // 3) Ergebnis
 const variantResults: VariantResult[] = [];
 for (const v of variants) {
-  const img = await inspectImage(v.image);
   const results = runResults.get(v.name) ?? [];
   variantResults.push({
     name: v.name,
     label: v.label,
     image: v.image,
-    imageSizeBytes: img.Size,
+    imageSizeBytes: await imageUncompressedSize(v.image),
     imageGzipBytes: await compressedImageSize(v.image),
     buildSec: built.get(v.name) ?? null,
     runs: results,

@@ -1,4 +1,4 @@
-module github.com/yulz069/benchmark-languages/benchmarks/aot-csharp-vs-go/apps/go
+module github.com/yulz069/benchmark-languages/benchmarks/aot-rest-api/apps/go
 
 go 1.27
 

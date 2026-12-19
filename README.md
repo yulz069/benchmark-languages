@@ -6,9 +6,9 @@ Bedingungen vergleichen. Jeder Benchmark läuft vollständig in Docker; ein geme
 
 ## Benchmarks
 
-| Benchmark                                          | Beschreibung                                                                   | Ergebnis                                                |
-| -------------------------------------------------- | ------------------------------------------------------------------------------ | ------------------------------------------------------- |
-| [`aot-csharp-vs-go`](benchmarks/aot-csharp-vs-go/) | Native AOT: C# (.NET 11) vs. Go – REST-API + Postgres, Fokus Image-Größe & RAM | [latest](benchmarks/aot-csharp-vs-go/results/latest.md) |
+| Benchmark                                  | Beschreibung                                                                               | Ergebnis                                            |
+| ------------------------------------------ | ------------------------------------------------------------------------------------------ | --------------------------------------------------- |
+| [`aot-rest-api`](benchmarks/aot-rest-api/) | Native AOT: C# (.NET 11) vs. Go vs. Bun 1.5 – REST-API + Postgres, Fokus Image-Größe & RAM | [latest](benchmarks/aot-rest-api/results/latest.md) |
 
 ## Voraussetzungen
 
@@ -18,8 +18,8 @@ Bedingungen vergleichen. Jeder Benchmark läuft vollständig in Docker; ein geme
 ```sh
 bun install
 bun run bench --list                       # verfügbare Benchmarks
-bun run bench aot-csharp-vs-go             # Build (no-cache) + 1 Lauf
-bun run bench aot-csharp-vs-go --runs 3    # Median über 3 Läufe
+bun run bench aot-rest-api             # Build (no-cache) + 1 Lauf
+bun run bench aot-rest-api --runs 3    # Median über 3 Läufe
 ```
 
 | Option                 | Bedeutung                                               |
@@ -69,14 +69,14 @@ benchmarks/<id>/
 
 ## Was gemessen wird
 
-| Metrik               | Methode                                                                              |
-| -------------------- | ------------------------------------------------------------------------------------ |
-| Image-Größe entpackt | `docker image inspect` → `Size`                                                      |
-| Image-Größe gzip     | `docker save \| gzip` (≈ Download-Größe aus der Registry)                            |
-| Build-Zeit           | `docker build --no-cache` (Basis-Images bereits lokal)                               |
-| Startzeit            | Container `StartedAt` → erste `200` auf dem Health-Endpunkt (5-ms-Polling)           |
-| RAM                  | Docker-Engine-API, `usage − inactive_file` (= Wert von `docker stats`)               |
-| RAM idle / nach Last | Median aus mehreren Samples nach Wartezeit                                           |
-| RAM unter Last       | Peak/Ø aus Samples alle 200 ms während der Szenarien                                 |
-| Durchsatz/Latenz     | [oha](https://github.com/hatoo/oha) im selben Docker-Netz, feste Dauer + Concurrency |
-| CPU                  | kumulierte CPU-Zeit des Containers / Wandzeit (= genutzte Kerne)                     |
+| Metrik               | Methode                                                                                                                                                                                                                             |
+| -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Image-Größe entpackt | Summe der Layer-Größen (`/images/<name>/history`)                                                                                                                                                                                   |
+| Image-Größe gzip     | `docker save \| gzip` (≈ Download-Größe aus der Registry)                                                                                                                                                                           |
+| Build-Zeit           | `docker build --no-cache` (Basis-Images bereits lokal)                                                                                                                                                                              |
+| Startzeit            | Container `StartedAt` → erste `200` auf dem Health-Endpunkt (5-ms-Polling). Enthält einen festen Docker-Anteil für Netz/Port-Setup (~120 ms auf dem Referenz-Host), der für alle Varianten gleich ist – relevant ist die Differenz. |
+| RAM                  | Docker-Engine-API, `usage − inactive_file` (= Wert von `docker stats`)                                                                                                                                                              |
+| RAM idle / nach Last | Median aus mehreren Samples nach Wartezeit                                                                                                                                                                                          |
+| RAM unter Last       | Peak/Ø aus Samples alle 200 ms während der Szenarien                                                                                                                                                                                |
+| Durchsatz/Latenz     | [oha](https://github.com/hatoo/oha) im selben Docker-Netz, feste Dauer + Concurrency                                                                                                                                                |
+| CPU                  | kumulierte CPU-Zeit des Containers / Wandzeit (= genutzte Kerne)                                                                                                                                                                    |

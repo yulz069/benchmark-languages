@@ -104,13 +104,14 @@ export function inspectContainer(id: string): Promise<ContainerInspect> {
   return api<ContainerInspect>(`/containers/${id}/json`);
 }
 
-interface ImageInspect {
-  Id: string;
-  Size: number;
-}
-
-export function inspectImage(name: string): Promise<ImageInspect> {
-  return api<ImageInspect>(`/images/${encodeURIComponent(name)}/json`);
+/**
+ * Entpackte Image-Größe = Summe der Layer-Größen aus der Image-History.
+ * (`docker image inspect` → `Size` enthält beim containerd-Image-Store zusätzlich die
+ * komprimierten Blobs und ist daher als Vergleichswert ungeeignet.)
+ */
+export async function imageUncompressedSize(name: string): Promise<number> {
+  const history = await api<{ Size: number }[]>(`/images/${encodeURIComponent(name)}/history`);
+  return history.reduce((sum, layer) => sum + layer.Size, 0);
 }
 
 export async function dockerVersion(): Promise<string> {
