@@ -1,0 +1,62 @@
+{
+  "title": "Native AOT: C# (.NET 11) vs. Go – REST-API + Postgres",
+  "description": "Identischer Microservice (Router, JSON, Validierung, Logging, Postgres-Pool, Health, Prometheus) als Native-AOT-Binary. Fokus: Container-Größe und RAM.",
+  "compose": "compose.yml",
+  "infra": ["postgres"],
+  "app": { "port": 8080, "healthPath": "/health", "startupTimeoutSec": 30 },
+  "limits": { "cpus": 2, "memory": "512m" },
+  "idle": { "settleSec": 5, "samples": 10, "intervalMs": 300 },
+  "sampling": { "intervalMs": 200 },
+  "load": {
+    "image": "ghcr.io/hatoo/oha:1.17.0",
+    "warmup": {
+      "name": "warmup",
+      "path": "/items/[1-9][0-9]{0,3}",
+      "randRegex": true,
+      "durationSec": 10,
+      "concurrency": 32
+    },
+    "scenarios": [
+      {
+        "name": "GET /items/{id} (zufällig)",
+        "path": "/items/[1-9][0-9]{0,3}",
+        "randRegex": true,
+        "durationSec": 20,
+        "concurrency": 64
+      },
+      {
+        "name": "GET /items?limit=50 (Liste)",
+        "path": "/items?limit=50&offset=100",
+        "durationSec": 20,
+        "concurrency": 64
+      },
+      {
+        "name": "POST /items (Validierungsfehler → 400)",
+        "path": "/items",
+        "method": "POST",
+        "body": "{\"sku\":\"x\",\"name\":\"\",\"description\":\"\",\"priceCents\":-1,\"quantity\":5}",
+        "contentType": "application/json",
+        "expectStatus": [400],
+        "durationSec": 20,
+        "concurrency": 64
+      },
+      { "name": "GET /health (DB-Ping)", "path": "/health", "durationSec": 10, "concurrency": 64 }
+    ]
+  },
+  "variants": [
+    {
+      "name": "csharp",
+      "label": "C# .NET 11 AOT",
+      "context": "apps/csharp",
+      "image": "bench/aot-csharp-vs-go-csharp:latest",
+      "buildArgs": { "DOTNET_VERSION": "11.0" }
+    },
+    {
+      "name": "go",
+      "label": "Go 1.27",
+      "context": "apps/go",
+      "image": "bench/aot-csharp-vs-go-go:latest",
+      "buildArgs": { "GO_VERSION": "1.27" }
+    }
+  ]
+}
